@@ -4,7 +4,10 @@
  */
 import { icons, copyToClipboard, escapeHTML, showToast } from './utils.js';
 
-const STORAGE_KEY = 'ups_planner_v2';
+const STORAGE_KEY = 'ups_planner_v3';
+const LEGACY_STORAGE_KEY = 'ups_planner_v2';
+const SAVED_PROJECTS_KEY = 'ups_saved_projects_v1';
+const EXPORT_VERSION = 1;
 
 const DEFAULTS = {
   appName: '',
@@ -27,6 +30,8 @@ const DEFAULTS = {
   dataMigration: '',
   successMetrics: '',
   expectedScale: '',
+  budget: '',
+  deadline: '',
   compliance: '',
   stack: 'Let the AI recommend the simplest maintainable stack',
   deployment: 'Recommend based on the project and budget',
@@ -37,6 +42,13 @@ const DEFAULTS = {
   languages: 'English',
   accessibility: 'Keyboard accessible, readable contrast, and mobile friendly',
   platforms: 'Responsive web: desktop, tablet, and mobile',
+  browserSupport: 'Latest Chrome, Edge, Firefox, and Safari',
+  domainAndEmail: '',
+  contentOwner: '',
+  seoAnalytics: '',
+  ownership: '',
+  maintenance: '',
+  backupRecovery: '',
   constraints: 'Keep recurring costs low; prefer free and open-source tools',
   aiTool: 'Any AI coding assistant',
   skillLevel: 'Beginner / vibe coder',
@@ -108,8 +120,13 @@ const GROUPS = [
         options: ['Recommend based on the project and budget', 'Shared hosting / cPanel', 'Vercel or Netlify', 'Railway or Render', 'VPS with Docker', 'AWS, Azure, or Google Cloud', 'Local network / on-premise']
       },
       { key: 'expectedScale', label: 'Expected usage', placeholder: 'e.g. 20 staff, 2,000 clients, around 100 requests per day' },
+      { key: 'budget', label: 'Budget range', placeholder: 'e.g. PHP 80,000 build + PHP 2,000/month services' },
+      { key: 'deadline', label: 'Target launch date', placeholder: 'e.g. Pilot by October 15; production by November 1' },
       { key: 'constraints', label: 'Budget, deadline, integrations, or limits', type: 'textarea', placeholder: '6-week MVP; free services when possible; must import existing Excel files' },
-      { key: 'platforms', label: 'Devices and platforms', placeholder: 'Responsive web for office desktops and client phones' }
+      { key: 'platforms', label: 'Devices and platforms', placeholder: 'Responsive web for office desktops and client phones' },
+      { key: 'browserSupport', label: 'Browsers to support', placeholder: 'Latest Chrome, Edge, Firefox, and Safari' },
+      { key: 'domainAndEmail', label: 'Domain and business email status', type: 'textarea', placeholder: 'Domain owner, registrar access, DNS access, sender email, or Not purchased yet' },
+      { key: 'backupRecovery', label: 'Backup and recovery expectation', type: 'textarea', placeholder: 'Daily database backup; 30-day retention; restore within 4 hours' }
     ]
   },
   {
@@ -121,6 +138,10 @@ const GROUPS = [
       { key: 'branding', label: 'Brand assets and visual references', type: 'textarea', placeholder: 'Logo, colors, fonts, screenshots, or websites the client likes' },
       { key: 'languages', label: 'Languages and content', placeholder: 'English only, English and Filipino, or other languages' },
       { key: 'accessibility', label: 'Accessibility needs', placeholder: 'Keyboard access, large text, high contrast, screen-reader support' },
+      { key: 'contentOwner', label: 'Who provides and approves content?', placeholder: 'Client marketing lead provides final text and images before staging review' },
+      { key: 'seoAnalytics', label: 'SEO, analytics, and consent needs', type: 'textarea', placeholder: 'Google Search Console, privacy-friendly analytics, cookie consent, or Not needed' },
+      { key: 'ownership', label: 'Ownership and account handover', type: 'textarea', placeholder: 'Client owns domain, hosting, repository, database, and third-party accounts' },
+      { key: 'maintenance', label: 'Support after launch', type: 'textarea', placeholder: '30-day defect warranty, then monthly maintenance with response times' },
       {
         key: 'aiTool', label: 'AI coding tool', type: 'select',
         options: ['Any AI coding assistant', 'Codex', 'ChatGPT', 'Claude Code', 'Cursor', 'GitHub Copilot', 'Gemini']
@@ -140,6 +161,41 @@ const GROUPS = [
     ]
   }
 ];
+
+const FIELD_COACHING = {
+  appName: { help: 'Use a short working name. It can change later.', suggestions: ['Client Portal', 'Operations Hub', 'Booking Manager'] },
+  clientName: { help: 'Use the legal or trading name that will approve the work.' },
+  industry: { help: 'Industry affects privacy, workflows, language, and legal review.', suggestions: ['Professional services', 'Retail', 'Healthcare', 'Education'] },
+  summary: { help: 'Use: “A [type of user] can [outcome] without [current pain].”', suggestions: ['A client can submit and track requests without calling staff.', 'Staff can manage daily operations from one reliable dashboard.'] },
+  problem: { help: 'Describe frequency, impact, who is affected, and what happens if nothing changes.', suggestions: ['Manual steps cause delays and duplicate records.', 'Customers cannot see status without contacting staff.'] },
+  currentProcess: { help: 'Write the real process from start to finish, including spreadsheets, chat, paper, and approvals.', suggestions: ['Inquiry → staff encodes spreadsheet → manager approves → staff sends update'] },
+  roles: { help: 'One role per line. Name real people, not vague groups.', suggestions: ['Admin — configures the system', 'Staff — processes assigned work', 'Client — sees only their own records'] },
+  permissions: { help: 'For each role, state what it may view, create, edit, approve, export, and delete.', suggestions: ['Clients can view only records they own.', 'Only admins can delete or export all records.'] },
+  features: { help: 'Use “Role can action so that outcome.” Keep launch scope small.', suggestions: ['Client can submit a request and receive a reference number.', 'Staff can review, assign, and update request status.'] },
+  nonGoals: { help: 'Explicit exclusions protect the budget and schedule.', suggestions: ['Native mobile app', 'Online payments', 'Advanced AI recommendations'] },
+  pages: { help: 'Include public, authentication, role dashboards, settings, and error pages.', suggestions: ['Login', 'Dashboard', 'List and detail', 'Create/edit form', 'Settings', '404 / access denied'] },
+  successMetrics: { help: 'Choose measurable speed, accuracy, adoption, cost, or satisfaction targets.', suggestions: ['Reduce processing time by 50%.', 'Reach 80% staff adoption within 30 days.'] },
+  workflows: { help: 'Use arrows and include decisions, errors, approvals, and the final outcome.', suggestions: ['User submits → system validates → staff reviews → manager approves → user is notified'] },
+  entities: { help: 'List the records the business must keep, not technical tables.', suggestions: ['Users', 'Requests', 'Attachments', 'Approvals', 'Notifications', 'Audit logs'] },
+  notifications: { help: 'State trigger, recipient, channel, and message purpose.', suggestions: ['On approval → email requester → include status and next step'] },
+  reports: { help: 'State who needs the report, filters, columns, and export format.', suggestions: ['Admin monthly report filtered by date/status, exportable to CSV'] },
+  integrations: { help: 'Name the provider, account owner, API access status, and fallback.', suggestions: ['Business email via Resend — account not created', 'Google Calendar — client owns account', 'None for MVP'] },
+  dataMigration: { help: 'Identify source format, row count, quality, owner, and cleanup needs.', suggestions: ['One Excel file, about 2,000 customers, duplicates need review', 'No existing data'] },
+  auth: { help: 'Define registration, invitation, password reset, session expiry, and MFA needs.', suggestions: ['Admins invite staff; clients self-register; email reset; optional MFA for admins'] },
+  compliance: { help: 'Do not guess laws. Record consent, retention, audit, deletion, and who will confirm legal requirements.', suggestions: ['Log important changes and retain records for 5 years.', 'Client must obtain legal/privacy review.'] },
+  expectedScale: { help: 'Estimate users, concurrent users, records, files, and daily activity.' },
+  budget: { help: 'Separate build budget from recurring hosting and service costs.' },
+  deadline: { help: 'Include discovery, client review, staging, training, and production dates.' },
+  domainAndEmail: { help: 'The client should own the domain and production accounts. Never put credentials here.' },
+  backupRecovery: { help: 'Define backup frequency, retention, restore owner, and acceptable downtime.' },
+  designDirection: { help: 'Describe tone and usability. Prefer a small accessible component system such as shadcn/ui, Radix, Headless UI, or framework-native components.', suggestions: ['Clean, calm, trustworthy, mobile-first, with clear status feedback'] },
+  branding: { help: 'List available assets and who can approve their use. Do not paste private links or secrets.' },
+  accessibility: { help: 'Start with WCAG-friendly basics: keyboard use, labels, contrast, focus, zoom, and reduced motion.' },
+  contentOwner: { help: 'Development should not wait on unknown copy, images, policies, or translations.' },
+  ownership: { help: 'Agree who owns the repository, domain, hosting, database, accounts, source code, and data.' },
+  maintenance: { help: 'Define warranty, support hours, response targets, update responsibility, and ongoing fee.' },
+  constraints: { help: 'List fixed deadline, budget, hosting, devices, policies, legacy tools, and unavailable skills.' }
+};
 
 const list = value => String(value || '').split(/\n|,/).map(item => item.trim()).filter(Boolean);
 const valueOr = (value, fallback = 'To be confirmed with the client') => String(value || '').trim() || fallback;
@@ -199,9 +255,18 @@ ${bullets(state.constraints, 'No confirmed constraints yet')}
 
 ## Delivery target
 - Platforms: ${valueOr(state.platforms)}
+- Browsers: ${valueOr(state.browserSupport)}
 - Deployment: ${state.deployment}
 - Initial technology direction: ${state.stack}
 - Expected usage: ${valueOr(state.expectedScale)}
+- Build budget: ${valueOr(state.budget)}
+- Target dates: ${valueOr(state.deadline)}
+- Domain and business email: ${valueOr(state.domainAndEmail)}
+
+## Commercial ownership and support
+- Content owner: ${valueOr(state.contentOwner)}
+- Production accounts and source ownership: ${valueOr(state.ownership)}
+- Post-launch support: ${valueOr(state.maintenance)}
 
 ## Definition of done
 - Every approved MVP feature has acceptance criteria and a passing verification.
@@ -224,6 +289,9 @@ This document defines constraints, not permission to invent requirements. Record
 - Expected usage: ${valueOr(state.expectedScale)}
 - External integrations: ${valueOr(state.integrations)}
 - Existing data migration: ${valueOr(state.dataMigration)}
+- Browser support: ${valueOr(state.browserSupport)}
+- Domain and email readiness: ${valueOr(state.domainAndEmail)}
+- Backup and recovery target: ${valueOr(state.backupRecovery)}
 
 ## Required layers
 1. **Presentation** - pages/screens composed from reusable components.
@@ -239,6 +307,7 @@ This document defines constraints, not permission to invent requirements. Record
 - \`server/\`: routes, controllers, services, models, validation, middleware, configuration.
 - \`database/\`: migrations, seed data, schema snapshot, and ERD source.
 - \`context/\`: stable AI briefing documents.
+- \`prompts/\`: portable AI startup, focused-task, debugging, review, and handoff prompts.
 - \`docs/\`: setup, API, deployment, decisions, changelog, and handoffs.
 - \`tests/\`: unit, integration, end-to-end, fixtures.
 - \`scripts/\`: safe repeatable setup, validation, backup, and deployment helpers.
@@ -319,6 +388,13 @@ Define semantic tokens before styling screens:
 
 ## Design approval
 Create low-fidelity flows first. Obtain client approval for navigation and required information before polishing visual design.
+
+## Component strategy
+- Prefer an accessible, composable UI foundation instead of building complex controls from scratch.
+- For React projects, consider shadcn/ui with Radix primitives; alternatives include React Aria, Headless UI, Mantine, or framework-native libraries.
+- Choose one primary component approach, document why, and avoid mixing multiple design systems.
+- Keep copied or generated components inside \`client/src/components/ui/\`; use semantic design tokens so the project can be rebranded.
+- Verify licensing, maintenance activity, bundle impact, keyboard behavior, and screen-reader behavior before adoption.
 `;
 
   const rules = `# Project Rules - ${name}
@@ -378,6 +454,13 @@ For each slice: plan -> implement -> test success and failure paths -> review pe
 - Deploy a staging build for client acceptance.
 - Prepare monitoring, backup/restore, admin guide, user guide, and rollback steps.
 - Deploy production only after written acceptance and a recovery plan.
+
+Launch inputs:
+- Target dates: ${valueOr(state.deadline)}
+- Domain/email: ${valueOr(state.domainAndEmail)}
+- Backup/recovery: ${valueOr(state.backupRecovery)}
+- Ownership/handover: ${valueOr(state.ownership)}
+- Support: ${valueOr(state.maintenance)}
 
 ## Phase 5 - Handover
 - Record version, known limitations, credentials ownership, support window, and future backlog.
@@ -513,6 +596,96 @@ This is a planning-first briefing kit for building ${name} with ${state.aiTool}.
 Do not attach every project file to every prompt. Give the AI the task, acceptance checks, relevant context sections, relevant code paths, and exact errors or logs.
 `;
 
+  const discovery = `# Client Discovery and Approval - ${name}
+
+## Purpose
+Use this document during discovery and obtain written confirmation before implementation. Blank or unconfirmed answers are project risks, not permission for the developer or AI to guess.
+
+## Business
+- Client: ${valueOr(state.clientName)}
+- Industry: ${valueOr(state.industry)}
+- Problem: ${valueOr(state.problem)}
+- Current process: ${valueOr(state.currentProcess)}
+- Measurable success: ${valueOr(state.successMetrics)}
+- Budget: ${valueOr(state.budget)}
+- Target dates: ${valueOr(state.deadline)}
+
+## People, access, and scope
+### Roles
+${bullets(state.roles, 'Confirm every user type')}
+
+### Permission boundaries
+${bullets(state.permissions, 'Confirm view, create, edit, approve, export, and delete rights for every role')}
+
+### MVP
+${bullets(state.features, 'Confirm the smallest useful release')}
+
+### Explicitly outside the MVP
+${bullets(state.nonGoals, 'Confirm exclusions')}
+
+## Operations and ownership
+- Content approver: ${valueOr(state.contentOwner)}
+- Domain and email: ${valueOr(state.domainAndEmail)}
+- Accounts, source, and data ownership: ${valueOr(state.ownership)}
+- Backup and recovery: ${valueOr(state.backupRecovery)}
+- Maintenance and support: ${valueOr(state.maintenance)}
+- Analytics, SEO, and consent: ${valueOr(state.seoAnalytics)}
+
+## Required approvals
+- [ ] Problem, users, and current workflow are accurate.
+- [ ] MVP and non-goals match the signed commercial scope.
+- [ ] Permissions and sensitive-data handling are approved.
+- [ ] Wireframes, content responsibilities, and accessibility target are approved.
+- [ ] Budget, dates, hosting, domain, and recurring costs are approved.
+- [ ] Acceptance testing, training, ownership, support, and handover are approved.
+
+## Sign-off
+- Client approver:
+- Developer/project lead:
+- Approved version/date:
+- Conditions or unresolved decisions:
+`;
+
+  const deploymentGuide = `# Deployment and Handover - ${name}
+
+## Environments
+Maintain separate local, test, staging, and production configuration. Never copy production secrets or personal data into development.
+
+## Current targets
+- Hosting direction: ${state.deployment}
+- Domain and email: ${valueOr(state.domainAndEmail)}
+- Expected scale: ${valueOr(state.expectedScale)}
+- Browser/device support: ${valueOr(state.browserSupport)}; ${valueOr(state.platforms)}
+- Backup and recovery: ${valueOr(state.backupRecovery)}
+
+## Before staging
+- [ ] Clean-clone setup works using the documented runtime and commands.
+- [ ] Environment variables are validated and listed in \`.env.example\` without values.
+- [ ] Migrations and safe seed data run on an empty database.
+- [ ] Lint, type, unit, integration, build, and critical end-to-end checks pass.
+- [ ] Error, empty, loading, permission-denied, offline, and retry states are reviewed.
+- [ ] Dependency, secret, authorization, validation, upload, and logging reviews are complete.
+
+## Before production
+- [ ] Client signed off on staging and final content.
+- [ ] Production accounts are client-owned and MFA/recovery contacts are configured.
+- [ ] DNS changes, TLS, sender authentication, analytics, and consent are ready.
+- [ ] Database backup is captured and a restore was tested.
+- [ ] Migration, rollback, monitoring, alerting, and smoke-test commands are documented.
+- [ ] Maintenance window, support contacts, and incident communication are agreed.
+
+## Handover package
+- Source repository and release tag.
+- Admin and user guides.
+- Architecture, schema, API, deployment, and decision records.
+- Account inventory with ownership and recovery contacts (never passwords in Git).
+- Backup/restore instructions and most recent restore-test evidence.
+- Known limitations, backlog, warranty, maintenance agreement, and support response targets.
+
+## Post-launch
+Monitor errors, performance, security events, email delivery, backups, and the highest-value workflows. Schedule a client review after the first week and again before the warranty period ends.
+`;
+
   const scaffold = `project-root/
 |-- client/
 |   |-- public/
@@ -549,10 +722,14 @@ Do not attach every project file to every prompt. Give the AI the task, acceptan
 |   |-- SCHEMA.md
 |   |-- DESIGN.md
 |   \`-- RULES.md
+|-- prompts/
+|   |-- MASTER_PROMPT.md
+|   \`-- SESSION_PROMPTS.md
 |-- docs/
 |   |-- decisions/
 |   |-- handoffs/
 |   |-- BUILD_PLAN.md
+|   |-- CLIENT_DISCOVERY.md
 |   |-- API.md
 |   |-- DEPLOYMENT.md
 |   \`-- CHANGELOG.md
@@ -562,6 +739,7 @@ Do not attach every project file to every prompt. Give the AI the task, acceptan
 |   |-- e2e/
 |   \`-- fixtures/
 |-- scripts/
+|-- project-answers.json
 |-- .env.example
 |-- .gitignore
 \`-- README.md
@@ -578,6 +756,8 @@ Adapt framework-specific filenames inside these stable responsibility folders, b
     design: { filename: 'DESIGN.md', label: 'Design', content: design },
     rules: { filename: 'RULES.md', label: 'Rules', content: rules },
     sessions: { filename: 'SESSION_PROMPTS.md', label: 'Session prompts', content: sessions },
+    discovery: { filename: 'CLIENT_DISCOVERY.md', label: 'Client approval', content: discovery },
+    deploymentGuide: { filename: 'DEPLOYMENT.md', label: 'Deployment', content: deploymentGuide },
     scaffold: { filename: 'FOLDER_STRUCTURE.txt', label: 'Folder tree', content: scaffold },
     meta: { slug }
   };
@@ -587,6 +767,7 @@ function fieldHtml(field, state) {
   const current = escapeHTML(String(state[field.key] || ''));
   const className = field.wide ? 'planner-field planner-field--wide' : 'planner-field';
   const fieldId = field.key === 'appName' ? 'wiz-app-name' : `wiz-${field.key}`;
+  const coaching = FIELD_COACHING[field.key];
   let control;
 
   if (field.type === 'textarea') {
@@ -599,7 +780,25 @@ function fieldHtml(field, state) {
     control = `<input id="${fieldId}" data-planner-key="${field.key}" type="text" value="${current}" placeholder="${escapeHTML(field.placeholder || '')}">`;
   }
 
-  return `<div class="${className}"><label for="${fieldId}">${field.label}</label>${control}</div>`;
+  return `
+    <div class="${className}">
+      <div class="planner-field-label">
+        <label for="${fieldId}">${field.label}</label>
+        ${coaching?.help ? `<button type="button" class="field-help-toggle" aria-expanded="false" aria-controls="${fieldId}-help">Why this matters</button>` : ''}
+      </div>
+      ${control}
+      ${coaching ? `
+        <div class="field-coaching" id="${fieldId}-help" hidden>
+          <p>${escapeHTML(coaching.help)}</p>
+          ${coaching.suggestions?.length ? `
+            <div class="suggestion-chips" aria-label="Suggested answers">
+              ${coaching.suggestions.map(suggestion => `<button type="button" class="suggestion-chip" data-suggest-key="${field.key}" data-suggest-value="${escapeHTML(suggestion)}">${escapeHTML(suggestion)}</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
 }
 
 const TOOL_OPTIONS = [
@@ -614,13 +813,90 @@ const TOOL_OPTIONS = [
   { name: 'Any AI coding assistant', mark: 'AI', desc: 'Portable prompt format' }
 ];
 
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+}
+
+function getSavedProjects() {
+  try {
+    const projects = JSON.parse(localStorage.getItem(SAVED_PROJECTS_KEY) || '{}');
+    return projects && typeof projects === 'object' && !Array.isArray(projects) ? projects : {};
+  } catch {
+    return {};
+  }
+}
+
+function toCsv(state) {
+  const escapeCell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
+  return ['field,answer', ...Object.keys(DEFAULTS).map(key => `${escapeCell(key)},${escapeCell(state[key])}`)].join('\r\n');
+}
+
+function fromCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    const next = text[index + 1];
+    if (char === '"' && quoted && next === '"') {
+      cell += '"';
+      index += 1;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === ',' && !quoted) {
+      row.push(cell);
+      cell = '';
+    } else if ((char === '\n' || char === '\r') && !quoted) {
+      if (char === '\r' && next === '\n') index += 1;
+      row.push(cell);
+      if (row.some(value => value.trim())) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += char;
+    }
+  }
+  row.push(cell);
+  if (row.some(value => value.trim())) rows.push(row);
+
+  const imported = {};
+  rows.slice(1).forEach(([key, value]) => {
+    if (Object.hasOwn(DEFAULTS, key)) imported[key] = value || '';
+  });
+  return imported;
+}
+
+function normalizeImport(payload) {
+  const candidate = payload?.answers && typeof payload.answers === 'object' ? payload.answers : payload;
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) throw new Error('The backup does not contain answers.');
+  const clean = {};
+  Object.keys(DEFAULTS).forEach(key => {
+    if (Object.hasOwn(candidate, key)) clean[key] = String(candidate[key] ?? '');
+  });
+  if (!Object.keys(clean).length) throw new Error('No supported question fields were found.');
+  return { ...DEFAULTS, ...clean };
+}
+
 export function renderDocGenerator() {
   const container = document.getElementById('doc-generator-container');
   if (!container) return;
+  container._plannerAbort?.abort();
+  const plannerAbort = new AbortController();
+  container._plannerAbort = plannerAbort;
 
   let state;
   try {
-    state = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+    const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || '{}';
+    state = normalizeImport(JSON.parse(stored));
   } catch {
     state = { ...DEFAULTS };
   }
@@ -633,6 +909,26 @@ export function renderDocGenerator() {
 
   container.innerHTML = `
     <div class="guided-builder">
+      <div class="planner-workspace">
+        <div class="planner-workspace-copy">
+          <span class="sync-indicator"><i></i><b id="planner-sync-status">Saved locally</b></span>
+          <span id="planner-last-saved">Every answer updates all generated documents.</span>
+        </div>
+        <div class="planner-workspace-actions">
+          <label class="saved-project-label" for="saved-project-select">Saved projects</label>
+          <select id="saved-project-select" aria-label="Open a saved project">
+            <option value="">Current autosaved draft</option>
+            ${Object.entries(getSavedProjects()).sort((a, b) => String(b[1].savedAt).localeCompare(String(a[1].savedAt))).map(([id, project]) =>
+              `<option value="${escapeHTML(id)}">${escapeHTML(project.name || 'Untitled project')}</option>`
+            ).join('')}
+          </select>
+          <button class="btn-secondary" type="button" id="save-project-btn">Save snapshot</button>
+          <button class="btn-secondary" type="button" id="export-answers-btn">Export answers</button>
+          <button class="btn-secondary" type="button" id="export-csv-btn">Export CSV</button>
+          <button class="btn-sm-primary" type="button" id="import-answers-btn">Import answers</button>
+          <input id="import-answers-file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+        </div>
+      </div>
       <div class="guided-builder-head">
         <div>
           <span class="builder-badge">Beginner-friendly prompt builder</span>
@@ -719,7 +1015,7 @@ export function renderDocGenerator() {
             <p>The defaults are safe for beginners. Only change an option when the client or hosting provider requires it.</p>
           </div>
           <div class="planner-fields">
-            ${renderFields(['stack', 'deployment', 'expectedScale', 'constraints', 'platforms', 'designDirection', 'branding', 'languages', 'accessibility', 'skillLevel', 'operatingSystem', 'approvalRule'])}
+            ${renderFields(['stack', 'deployment', 'expectedScale', 'budget', 'deadline', 'constraints', 'platforms', 'browserSupport', 'domainAndEmail', 'backupRecovery', 'designDirection', 'branding', 'languages', 'accessibility', 'contentOwner', 'seoAnalytics', 'ownership', 'maintenance', 'skillLevel', 'operatingSystem', 'approvalRule'])}
           </div>
           <div class="guided-tip"><b>Beginner recommendation:</b> Let the AI recommend one maintainable stack after it reads your requirements. Ask it to explain the choice before writing code.</div>
         </section>
@@ -765,7 +1061,7 @@ export function renderDocGenerator() {
 
       <div class="guided-footer">
         <button class="btn-secondary" id="guided-prev-btn">← Previous</button>
-        <span><b id="guided-step-count">1</b> of 6 · Saved automatically in this browser</span>
+        <span><b id="guided-step-count">1</b> of 6 · Autosaved and synchronized across open tabs</span>
         <button class="btn-sm-primary" id="guided-next-btn">Next: describe the idea →</button>
       </div>
     </div>
@@ -779,8 +1075,31 @@ export function renderDocGenerator() {
   const previousButton = document.getElementById('guided-prev-btn');
   const nextButton = document.getElementById('guided-next-btn');
   const stepCount = document.getElementById('guided-step-count');
+  const syncStatus = document.getElementById('planner-sync-status');
+  const lastSaved = document.getElementById('planner-last-saved');
   const important = ['appName', 'clientName', 'summary', 'problem', 'currentProcess', 'roles', 'permissions', 'features', 'pages', 'workflows', 'entities', 'successMetrics', 'constraints', 'designDirection'];
   const nextLabels = ['Next: describe the idea →', 'Next: users and features →', 'Next: workflow and data →', 'Next: build choices →', 'Generate my prompt →'];
+  let saveTimer;
+
+  const persist = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (syncStatus) syncStatus.textContent = 'Saved locally';
+    if (lastSaved) lastSaved.textContent = `Last saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · Every generated file is in sync.`;
+  };
+
+  const schedulePersist = () => {
+    if (syncStatus) syncStatus.textContent = 'Saving…';
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(persist, 180);
+  };
+
+  const applyStateToControls = () => {
+    container.querySelectorAll('[data-planner-key]').forEach(input => {
+      const nextValue = state[input.dataset.plannerKey] || '';
+      if (input.value !== nextValue) input.value = nextValue;
+    });
+    container.querySelectorAll('.tool-choice').forEach(item => item.classList.toggle('selected', item.dataset.toolName === state.aiTool));
+  };
 
   const showStep = (target, shouldScroll = true) => {
     currentStep = Math.max(0, Math.min(5, target));
@@ -804,7 +1123,11 @@ export function renderDocGenerator() {
       preview.innerHTML = `<code>${escapeHTML(docs[active].content)}</code>`;
       filename.textContent = docs[active].filename;
     }
-    const complete = important.filter(key => String(state[key] || '').trim().length >= 8).length;
+    const complete = important.filter(key => {
+      const answer = String(state[key] || '').trim();
+      const unchangedDefault = String(DEFAULTS[key] || '').trim() && answer === String(DEFAULTS[key]).trim();
+      return answer.length >= 8 && !unchangedDefault;
+    }).length;
     const score = Math.round((complete / important.length) * 100);
     scoreValue.textContent = `${score}%`;
     scoreCopy.textContent = score < 50 ? 'Keep adding the basics' : score < 80 ? 'Good start - a few gaps remain' : 'Ready for client review';
@@ -814,7 +1137,7 @@ export function renderDocGenerator() {
     input.addEventListener('input', event => {
       const key = event.target.dataset.plannerKey;
       state[key] = event.target.value;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      schedulePersist();
 
       const legacyKeys = ['appName', 'problem', 'roles', 'features'];
       if (legacyKeys.includes(key)) {
@@ -829,11 +1152,106 @@ export function renderDocGenerator() {
   container.querySelectorAll('.tool-choice').forEach(button => {
     button.addEventListener('click', () => {
       state.aiTool = button.dataset.toolName;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      schedulePersist();
       container.querySelectorAll('.tool-choice').forEach(item => item.classList.toggle('selected', item === button));
       update();
     });
   });
+
+  container.querySelectorAll('.field-help-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      if (panel) panel.hidden = expanded;
+    });
+  });
+
+  container.querySelectorAll('.suggestion-chip').forEach(button => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.suggestKey;
+      const input = container.querySelector(`[data-planner-key="${key}"]`);
+      if (!input) return;
+      const suggestion = button.dataset.suggestValue;
+      const existing = String(state[key] || '').trim();
+      state[key] = existing ? `${existing}\n${suggestion}` : suggestion;
+      input.value = state[key];
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+  });
+
+  document.getElementById('save-project-btn')?.addEventListener('click', () => {
+    const suggestedName = String(state.appName || state.clientName || 'Untitled client project').trim();
+    const name = window.prompt('Name this saved project:', suggestedName);
+    if (!name?.trim()) return;
+    const projects = getSavedProjects();
+    const id = `${Date.now()}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+    projects[id] = { name: name.trim(), savedAt: new Date().toISOString(), answers: { ...state } };
+    localStorage.setItem(SAVED_PROJECTS_KEY, JSON.stringify(projects));
+    renderDocGenerator();
+    showToast(`Saved “${name.trim()}”`);
+  });
+
+  document.getElementById('saved-project-select')?.addEventListener('change', event => {
+    const project = getSavedProjects()[event.target.value];
+    if (!project) return;
+    state = normalizeImport(project);
+    persist();
+    renderDocGenerator();
+    showToast(`Opened “${project.name}”`);
+  });
+
+  document.getElementById('export-answers-btn')?.addEventListener('click', () => {
+    const payload = {
+      format: 'zero-to-deploy-answers',
+      version: EXPORT_VERSION,
+      exportedAt: new Date().toISOString(),
+      projectName: valueOr(state.appName, 'Untitled Client System'),
+      answers: state
+    };
+    downloadFile(JSON.stringify(payload, null, 2), `${docs.meta.slug}-answers.json`, 'application/json;charset=utf-8');
+    showToast('Portable answer backup exported');
+  });
+
+  document.getElementById('export-csv-btn')?.addEventListener('click', () => {
+    downloadFile(toCsv(state), `${docs.meta.slug}-answers.csv`, 'text/csv;charset=utf-8');
+    showToast('CSV answers exported');
+  });
+
+  const importInput = document.getElementById('import-answers-file');
+  document.getElementById('import-answers-btn')?.addEventListener('click', () => importInput?.click());
+  importInput?.addEventListener('change', async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const imported = file.name.toLowerCase().endsWith('.csv') ? fromCsv(text) : JSON.parse(text);
+      const nextState = normalizeImport(imported);
+      if (!window.confirm(`Import answers from “${file.name}”? This replaces the current autosaved draft. Export it first if needed.`)) return;
+      state = nextState;
+      persist();
+      renderDocGenerator();
+      showToast('Answers imported and all documents updated');
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not import that file');
+    } finally {
+      event.target.value = '';
+    }
+  });
+
+  window.addEventListener('storage', event => {
+    if (event.key !== STORAGE_KEY || !event.newValue) return;
+    try {
+      state = normalizeImport(JSON.parse(event.newValue));
+      applyStateToControls();
+      update();
+      if (syncStatus) syncStatus.textContent = 'Synced from another tab';
+      if (lastSaved) lastSaved.textContent = 'A newer answer was received and every generated file was refreshed.';
+    } catch {
+      // Ignore malformed cross-tab storage events.
+    }
+  }, { signal: plannerAbort.signal });
 
   previousButton.addEventListener('click', () => showStep(currentStep - 1));
   nextButton.addEventListener('click', () => showStep(currentStep + 1));
@@ -856,6 +1274,7 @@ export function renderDocGenerator() {
   document.getElementById('reset-planner-btn')?.addEventListener('click', () => {
     if (!window.confirm('Clear this project brief and start again?')) return;
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
     localStorage.removeItem('ups_wizard_data');
     renderDocGenerator();
     showToast('Project brief reset');
@@ -869,7 +1288,36 @@ export function renderDocGenerator() {
 
     const zip = new JSZip();
     zip.file('START_HERE.md', docs.start.content);
-    zip.file('README.md', `# ${valueOr(state.appName, 'Client System')}\n\nSee START_HERE.md and approve context/ before development.`);
+    zip.file('README.md', `# ${valueOr(state.appName, 'Client System')}
+
+## Purpose
+${valueOr(state.summary)}
+
+This repository follows the Zero to Deploy project contract. Start with \`START_HERE.md\`, approve all files in \`context/\`, and follow \`docs/BUILD_PLAN.md\`.
+
+## Quick start
+1. Install the runtime and database versions recorded by the project.
+2. Copy \`.env.example\` to a local \`.env\` and provide development-only values.
+3. Follow the setup commands documented after the stack is approved.
+4. Run formatting, linting, types, tests, and a production build before committing.
+
+## Source-of-truth order
+1. Signed client scope and change requests.
+2. \`context/PRD.md\` for product scope and acceptance.
+3. \`context/ARCHITECTURE.md\` and \`context/SCHEMA.md\` for technical contracts.
+4. \`context/DESIGN.md\` for interface behavior and accessibility.
+5. \`context/RULES.md\` for implementation and AI collaboration.
+
+## Safety
+Never commit secrets or real client data. Never deploy without authorization, backup/restore evidence, client acceptance, monitoring, and rollback instructions.
+`);
+    zip.file('project-answers.json', JSON.stringify({
+      format: 'zero-to-deploy-answers',
+      version: EXPORT_VERSION,
+      exportedAt: new Date().toISOString(),
+      projectName: valueOr(state.appName, 'Untitled Client System'),
+      answers: state
+    }, null, 2));
     zip.file('.env.example', '# Add variable names only. Never commit real secrets.\n');
     zip.file('.gitignore', 'node_modules/\ndist/\nbuild/\n.env\n*.log\nuploads/\ncoverage/\n');
 
@@ -886,6 +1334,8 @@ export function renderDocGenerator() {
 
     const projectDocs = zip.folder('docs');
     projectDocs.file('BUILD_PLAN.md', docs.plan.content);
+    projectDocs.file('CLIENT_DISCOVERY.md', docs.discovery.content);
+    projectDocs.file('DEPLOYMENT.md', docs.deploymentGuide.content);
     projectDocs.file('FOLDER_STRUCTURE.txt', docs.scaffold.content);
     projectDocs.folder('decisions');
     projectDocs.folder('handoffs');

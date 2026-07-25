@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zero to Deploy - Plan and Build Any Client System With AI</title>
   <meta name="description" content="A focused beginner guide for planning, building, testing, and deploying client systems with AI using one universal project structure.">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <div id="app">
@@ -22,7 +22,7 @@
         </div>
       </a>
       <div class="header-actions">
-        <div class="header-path"><span>ONE PATH</span> Plan → Build → Structure → Launch</div>
+        <div class="header-path"><span>ONE PATH</span> Setup → Plan → Build → Structure → Launch</div>
         <button class="btn-icon" id="theme-toggle-btn" title="Toggle light or dark theme" aria-label="Toggle light or dark theme">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
@@ -38,6 +38,7 @@
         <p class="hero-description">Answer detailed questions about the client, users, workflows, data, screens, security, design, and deployment. Then use the generated project kit to vibe code one verified feature at a time.</p>
         <div class="hero-actions">
           <a class="hero-primary-cta" href="#planner">Start planning my system</a>
+          <a class="hero-secondary-cta" href="#setup">See tools to install</a>
           <a class="hero-secondary-cta" href="#structure">View the fixed structure</a>
         </div>
         <div class="hero-features">
@@ -56,10 +57,199 @@
         </div>
       </div>
 
+      <section class="section scrollspy-section" id="setup" data-nav="Setup">
+        <div class="section-header focused-section-head">
+          <div>
+            <div class="section-tag">Step 1 · Setup</div>
+            <h2 class="section-title">Install These Tools Before You Start Vibe Coding</h2>
+            <p class="section-subtitle">Start with the four essentials. Install stack-specific tools only after the project planner recommends a technology stack—beginners do not need to install everything on this page.</p>
+          </div>
+          <div class="section-outcome"><b>BEGINNER GOAL</b><span>Editor + Git + account + one runtime, verified and ready</span></div>
+        </div>
+
+        <div class="setup-callout">
+          <strong>Use this order</strong>
+          <div><span>1</span> Install the essentials</div>
+          <div><span>2</span> Restart your computer</div>
+          <div><span>3</span> Run the verification commands</div>
+          <div><span>4</span> Complete the planner</div>
+          <div><span>5</span> Install only the selected stack</div>
+        </div>
+
+        <div class="already-have">
+          <div><span>Already included</span><b>Web browser</b><small>Use an updated Chrome, Edge, Firefox, or Safari and learn to open its Developer Tools.</small></div>
+          <div><span>Already included</span><b>Terminal</b><small>Use PowerShell on Windows or Terminal on macOS/Linux. You do not need to download another terminal.</small></div>
+          <div><span>Important</span><b>Do not install everything</b><small>The planner chooses the runtime, database, and deployment tools appropriate for the client project.</small></div>
+        </div>
+
+        <div class="setup-stages">
+        <details class="setup-stage">
+          <summary>
+            <span>Step 1</span>
+            <div><b>Install the four essentials</b><small>VS Code, Git, GitHub, and one AI assistant</small></div>
+            <i>Open instructions</i>
+          </summary>
+          <div class="setup-stage-content">
+        <div class="tool-section-head">
+          <div><span class="tool-level tool-level--required">Install first</span><h3>The four essentials for everyone</h3></div>
+          <p>These are enough to plan a project, edit files, track changes, and work with an AI coding assistant.</p>
+        </div>
+        <div class="tool-install-grid">
+          <article class="install-card">
+            <div class="install-card-top"><span class="install-number">01</span><span class="tool-level tool-level--required">Required</span></div>
+            <h3>Visual Studio Code</h3>
+            <p>Your code editor. Open the entire project folder in it so the AI can understand the repository—not just one file.</p>
+            <div class="install-choice"><b>Choose:</b> Stable release for your operating system.</div>
+            <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer">Official download ↗</a>
+            <code>code --version</code>
+            <small>If the command fails on macOS, open VS Code’s Command Palette and install the <b>code</b> command in PATH.</small>
+          </article>
+          <article class="install-card">
+            <div class="install-card-top"><span class="install-number">02</span><span class="tool-level tool-level--required">Required</span></div>
+            <h3>Git</h3>
+            <p>Git saves checkpoints of your work. It lets you review AI changes and return to an earlier working version.</p>
+            <div class="install-choice"><b>Windows:</b> Keep the installer defaults. macOS/Linux may already include Git.</div>
+            <a href="https://git-scm.com/downloads/" target="_blank" rel="noopener noreferrer">Official download ↗</a>
+            <code>git --version</code>
+            <small>Git is the tool. GitHub is the online service where you can store a private repository.</small>
+          </article>
+          <article class="install-card">
+            <div class="install-card-top"><span class="install-number">03</span><span class="tool-level tool-level--account">Account</span></div>
+            <h3>GitHub account</h3>
+            <p>Create a free account, verify your email, and enable two-factor authentication. Client repositories should be private and client-owned.</p>
+            <div class="install-choice"><b>No download:</b> This is an online account.</div>
+            <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">Create an account ↗</a>
+            <a class="install-sub-link" href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication" target="_blank" rel="noopener noreferrer">Set up 2FA ↗</a>
+            <small>Save recovery codes in a password manager. Never send repository passwords through chat.</small>
+          </article>
+          <article class="install-card">
+            <div class="install-card-top"><span class="install-number">04</span><span class="tool-level tool-level--required">Required</span></div>
+            <h3>AI coding assistant</h3>
+            <p>Choose one repository-aware assistant: Codex, Cursor, Claude Code, GitHub Copilot, or another tool supported by your workflow.</p>
+            <div class="install-choice"><b>Choose one:</b> You do not need several AI tools.</div>
+            <a href="#planner">Choose inside the planner ↓</a>
+            <small>Never paste client secrets, passwords, private customer records, or production database exports into an AI chat.</small>
+          </article>
+        </div>
+
+        <div class="os-quick-guides">
+          <details open>
+            <summary><b>Windows beginner steps</b><span>Use .exe or .msi installers</span></summary>
+            <ol><li>Download the VS Code <b>User Installer</b> and run it.</li><li>Install Git for Windows and keep the recommended defaults.</li><li>Restart Windows or close and reopen PowerShell.</li><li>Run <code>code --version</code> and <code>git --version</code>.</li><li>After planning, install only the selected runtime—usually the Node.js LTS Windows installer for a JavaScript project.</li></ol>
+          </details>
+          <details>
+            <summary><b>macOS beginner steps</b><span>Use .dmg or .pkg installers</span></summary>
+            <ol><li>Open the VS Code .dmg and drag the application into Applications.</li><li>In VS Code, install the <code>code</code> command through the Command Palette.</li><li>Open Terminal and run <code>git --version</code>; macOS will guide you if developer tools are needed.</li><li>After planning, install only the selected runtime.</li></ol>
+          </details>
+          <details>
+            <summary><b>Linux beginner steps</b><span>Use your distribution’s official package</span></summary>
+            <ol><li>Follow the official VS Code instructions for your distribution’s .deb, .rpm, Snap, or repository package.</li><li>Install Git with the distribution package manager.</li><li>Close and reopen the terminal, then verify Git and VS Code.</li><li>Follow the approved project setup for the runtime; do not copy random installation commands from blogs.</li></ol>
+          </details>
+        </div>
+          </div>
+        </details>
+
+        <details class="setup-stage">
+          <summary>
+            <span>Step 2</span>
+            <div><b>Install one project runtime</b><small>Only after the planner chooses the stack</small></div>
+            <i>Open choices</i>
+          </summary>
+          <div class="setup-stage-content">
+        <div class="tool-section-head">
+          <div><span class="tool-level tool-level--conditional">Install after planning</span><h3>Choose one runtime for the approved stack</h3></div>
+          <p>A runtime executes the application. Do not install all three. Use the exact version written in the generated architecture.</p>
+        </div>
+        <div class="runtime-grid">
+          <article>
+            <div><span>Most JavaScript websites</span><h3>Node.js LTS</h3></div>
+            <p>For React, Next.js, Vue, Vite, and Node servers. npm is included.</p>
+            <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Official download ↗</a>
+            <pre><code>node --version
+npm --version</code></pre>
+          </article>
+          <article>
+            <div><span>Python projects only</span><h3>Python</h3></div>
+            <p>For Django, Flask, FastAPI, scripts, or when the approved stack requires Python.</p>
+            <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Official download ↗</a>
+            <pre><code>python --version
+pip --version</code></pre>
+          </article>
+          <article>
+            <div><span>PHP projects only</span><h3>PHP + Composer</h3></div>
+            <p>For Laravel, WordPress, or PHP hosting. Install PHP first, then Composer.</p>
+            <a href="https://www.php.net/downloads.php" target="_blank" rel="noopener noreferrer">PHP download ↗</a>
+            <a class="install-sub-link" href="https://getcomposer.org/download/" target="_blank" rel="noopener noreferrer">Composer download ↗</a>
+            <pre><code>php --version
+composer --version</code></pre>
+          </article>
+        </div>
+          </div>
+        </details>
+
+        <details class="setup-stage">
+          <summary>
+            <span>Step 3</span>
+            <div><b>Add optional project tools</b><small>Database, API testing, containers, and account security</small></div>
+            <i>Open only if needed</i>
+          </summary>
+          <div class="setup-stage-content">
+        <div class="tool-section-head">
+          <div><span class="tool-level tool-level--optional">Only when required</span><h3>Database, testing, and deployment helpers</h3></div>
+          <p>Ask the planner and your approved architecture before installing these. A hosted service may replace a local database or container tool.</p>
+        </div>
+        <div class="optional-tools">
+          <details>
+            <summary><span>Database</span><b>PostgreSQL or MySQL</b><small>Only when the project stores structured data locally</small></summary>
+            <div><p>Choose the database named by the approved architecture. Do not install both. PostgreSQL installers commonly include pgAdmin; MySQL offers MySQL Workbench.</p><a href="https://www.postgresql.org/download/" target="_blank" rel="noopener noreferrer">PostgreSQL ↗</a><a href="https://dev.mysql.com/downloads/installer/" target="_blank" rel="noopener noreferrer">MySQL ↗</a></div>
+          </details>
+          <details>
+            <summary><span>API testing</span><b>Bruno or Postman</b><small>Helpful when the system has a backend API</small></summary>
+            <div><p>Use one API client to send requests and inspect responses. This is useful, but not required for a basic static website.</p><a href="https://www.usebruno.com/downloads" target="_blank" rel="noopener noreferrer">Bruno ↗</a><a href="https://www.postman.com/downloads/" target="_blank" rel="noopener noreferrer">Postman ↗</a></div>
+          </details>
+          <details>
+            <summary><span>Containers</span><b>Docker Desktop</b><small>Install only when the setup guide uses containers</small></summary>
+            <div><p>Docker can make databases and services repeatable, but it adds complexity and may require virtualization. Beginners can skip it unless the selected project explicitly uses Docker.</p><a href="https://docs.docker.com/desktop/" target="_blank" rel="noopener noreferrer">Docker Desktop ↗</a></div>
+          </details>
+          <details>
+            <summary><span>Security</span><b>Password manager + authenticator</b><small>Required before handling client accounts</small></summary>
+            <div><p>Store recovery codes and unique credentials in an approved password manager. Enable MFA on GitHub, hosting, domain, email, database, and payment accounts.</p><a href="https://bitwarden.com/download/" target="_blank" rel="noopener noreferrer">Bitwarden ↗</a><a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener noreferrer">Authenticator guidance ↗</a></div>
+          </details>
+          <details>
+            <summary><span>Editor add-ons</span><b>VS Code extensions</b><small>Install only what the chosen stack documents</small></summary>
+            <div><p>VS Code already includes Git, debugging basics, a terminal, and common language support. Add a formatter, linter, or framework extension only when the approved repository recommends it. Check the publisher before installing.</p><a href="https://code.visualstudio.com/docs/configure/extensions/extension-marketplace" target="_blank" rel="noopener noreferrer">Extension safety guide ↗</a></div>
+          </details>
+        </div>
+          </div>
+        </details>
+
+        <details class="setup-stage">
+          <summary>
+            <span>Step 4</span>
+            <div><b>Verify the installation</b><small>Run a few safe version commands, then continue to planning</small></div>
+            <i>Show ready check</i>
+          </summary>
+          <div class="setup-stage-content">
+        <div class="setup-finish">
+          <div><span>Ready check</span><h3>Open a terminal and run these commands</h3><p>A version number means the tool is available. “Command not found” usually means the installation did not finish or the terminal needs to be reopened.</p></div>
+          <pre><code>git --version
+code --version
+
+# Run only the runtime you selected:
+node --version
+python --version
+php --version</code></pre>
+          <a class="btn-sm-primary" href="#planner">Tools ready—plan my project →</a>
+        </div>
+          </div>
+        </details>
+        </div>
+      </section>
+
       <section class="section scrollspy-section" id="planner" data-nav="Plan">
         <div class="section-header focused-section-head">
           <div>
-            <div class="section-tag">Step 1 · Plan</div>
+            <div class="section-tag">Step 2 · Plan</div>
             <h2 class="section-title">Describe the Whole System Before Generating Code</h2>
             <p class="section-subtitle">The questions are grouped into small steps. Answer what you know, mark uncertain decisions, and verify the final documents with the client.</p>
           </div>
@@ -71,13 +261,17 @@
       <section class="section scrollspy-section" id="build" data-nav="Build">
         <div class="section-header focused-section-head">
           <div>
-            <div class="section-tag">Step 2 · Build</div>
+            <div class="section-tag">Step 3 · Build</div>
             <h2 class="section-title">Vibe Code Through Small, Complete Features</h2>
             <p class="section-subtitle">Do not ask AI to build the entire system. Repeat this loop for every approved feature until the MVP is complete.</p>
           </div>
           <div class="section-outcome"><b>RULE</b><span>One outcome, relevant context, real verification</span></div>
         </div>
 
+        <div class="learning-modules">
+        <details class="learning-module">
+          <summary><span>01</span><div><b>Follow the six-step build loop</b><small>Use this for every feature</small></div><i>Show steps</i></summary>
+          <div class="learning-module-content">
         <div class="build-loop">
           <article><b>01</b><div><h3>Choose one outcome</h3><p>Example: “Staff can approve a pending request.” Define what the user should observe when it works.</p></div></article>
           <article><b>02</b><div><h3>Give relevant context</h3><p>Attach `RULES.md`, the relevant PRD and schema sections, plus only the code paths involved.</p></div></article>
@@ -86,7 +280,12 @@
           <article><b>05</b><div><h3>Run and verify</h3><p>Require the exact checks it ran. Test the success path, failure path, forbidden role, and important edge cases.</p></div></article>
           <article><b>06</b><div><h3>Record and continue</h3><p>Update context and handoff notes, commit the working slice, then start the next focused session.</p></div></article>
         </div>
+          </div>
+        </details>
 
+        <details class="learning-module">
+          <summary><span>02</span><div><b>Write a clear AI prompt</b><small>Context + Goal + Behavior + Limits + Done</small></div><i>Show recipe</i></summary>
+          <div class="learning-module-content">
         <div class="prompt-formula">
           <div class="prompt-formula-intro">
             <span>Prompt recipe</span>
@@ -101,7 +300,12 @@
             <div><b>05</b><strong>Done</strong><span>What checks must pass?</span></div>
           </div>
         </div>
+          </div>
+        </details>
 
+        <details class="learning-module">
+          <summary><span>03</span><div><b>Give AI only the relevant context</b><small>Know which Markdown file to include</small></div><i>Show context guide</i></summary>
+          <div class="learning-module-content">
         <div class="context-routing">
           <div class="context-routing-intro">
             <span class="section-tag">Save tokens with context routing</span>
@@ -116,7 +320,12 @@
             <div><code>RULES.md</code><span>Always include for implementation work</span></div>
           </div>
         </div>
+          </div>
+        </details>
 
+        <details class="learning-module">
+          <summary><span>04</span><div><b>Compare a vague and a useful prompt</b><small>See a complete approval-feature example</small></div><i>Show example</i></summary>
+          <div class="learning-module-content">
         <div class="prompt-comparison">
           <div class="prompt-comparison-head">
             <div><span class="section-tag">Good vs. vague</span><h3>Describe observable behavior, not just a feature name</h3></div>
@@ -135,12 +344,15 @@
             </article>
           </div>
         </div>
+          </div>
+        </details>
+        </div>
       </section>
 
       <section class="section scrollspy-section" id="structure" data-nav="Structure">
         <div class="section-header focused-section-head">
           <div>
-            <div class="section-tag">Step 3 · Structure</div>
+            <div class="section-tag">Step 4 · Structure</div>
             <h2 class="section-title">Use This Folder Contract for Every Project</h2>
             <p class="section-subtitle">Framework-specific filenames may change, but these responsibilities stay in familiar places. The generated prompt instructs AI to follow this structure.</p>
           </div>
@@ -169,7 +381,7 @@
       <section class="section scrollspy-section" id="launch" data-nav="Launch">
         <div class="section-header focused-section-head">
           <div>
-            <div class="section-tag">Step 4 · Launch</div>
+            <div class="section-tag">Step 5 · Launch</div>
             <h2 class="section-title">Do Not Deploy Until These Gates Pass</h2>
             <p class="section-subtitle">AI can help perform the checks, but a human must verify sensitive data, permissions, backups, client acceptance, and production access.</p>
           </div>
@@ -186,15 +398,35 @@
           <p>Vibe code the prototype. Review, test, secure, back up, and obtain client approval before shipping the production system.</p>
           <a href="#planner">Plan another system ↑</a>
         </div>
+
+        <details class="learning-module roadmap-module">
+          <summary><span>Optional</span><div><b>Explore future platform capabilities</b><small>Ideas for team sync, approvals, estimates, and deployment adapters</small></div><i>Show roadmap</i></summary>
+          <div class="learning-module-content">
+        <div class="feature-roadmap">
+          <div>
+            <span class="section-tag">Recommended next capabilities</span>
+            <h3>Grow the workflow without weakening its source of truth</h3>
+          </div>
+          <ul>
+            <li><b>Client review links</b><span>Share a read-only brief and collect versioned approvals.</span></li>
+            <li><b>Conditional questions</b><span>Ask payment, booking, health-data, or e-commerce questions only when relevant.</span></li>
+            <li><b>Requirement traceability</b><span>Connect each feature to acceptance criteria, implementation tasks, tests, and sign-off.</span></li>
+            <li><b>Cost estimator</b><span>Separate build effort, hosting, third-party services, maintenance, and contingency.</span></li>
+            <li><b>Deployment adapters</b><span>Generate provider-specific checklists after the stack and hosting are approved.</span></li>
+            <li><b>Encrypted team sync</b><span>Add authenticated cloud projects later; browser storage remains private to this device.</span></li>
+          </ul>
+        </div>
+          </div>
+        </details>
       </section>
     </main>
 
-    <nav class="timeline-nav" id="timeline-nav" aria-label="Your four-step system building guide">
+    <nav class="timeline-nav" id="timeline-nav" aria-label="Your five-step system building guide">
       <div class="guide-nav-status" aria-live="polite">
         <div class="guide-nav-copy">
-          <span id="guide-step-count">STEP 1 OF 4</span>
-          <strong id="guide-step-title">Plan your system</strong>
-          <small id="guide-step-purpose">Answer the discovery questions and generate your project kit.</small>
+          <span id="guide-step-count">STEP 1 OF 5</span>
+          <strong id="guide-step-title">Set up your tools</strong>
+          <small id="guide-step-purpose">Install the essentials and verify your development computer.</small>
         </div>
         <div class="guide-nav-progress" aria-hidden="true"><span id="guide-nav-progress-fill"></span></div>
       </div>
@@ -226,6 +458,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>

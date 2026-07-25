@@ -1,4 +1,4 @@
-/* Components used by the focused four-step guide. */
+/* Components used by the focused five-step guide. */
 
 /* Header */
 .brand { display: flex; align-items: center; gap: 12px; }
@@ -40,9 +40,143 @@ button:disabled { cursor: not-allowed; opacity: .38; transform: none !important;
 .section-outcome b { display: block; color: var(--teal); font: 600 9px 'IBM Plex Mono', monospace; letter-spacing: .1em; margin-bottom: 5px; }
 .section-outcome span { color: var(--text-muted); font-size: 11px; line-height: 1.5; }
 
+/* Beginner tool setup */
+.setup-callout {
+  margin-bottom: 44px; padding: 18px; display: grid;
+  grid-template-columns: 1.25fr repeat(5,1fr); gap: 1px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--line);
+}
+.setup-callout > * { min-height: 54px; padding: 10px 14px; display: flex; align-items: center; gap: 9px; background: var(--surface); }
+.setup-callout strong { color: var(--teal); font-size: 12px; }
+.setup-callout div { color: var(--text-dim); font-size: 10px; line-height: 1.35; }
+.setup-callout div span {
+  width: 22px; height: 22px; flex: 0 0 auto; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(61,92,255,.13); color: var(--teal);
+  font: 600 9px 'IBM Plex Mono', monospace;
+}
+.already-have { margin-bottom: 36px; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.already-have > div { padding: 15px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.already-have span { color: var(--teal); text-transform: uppercase; letter-spacing: .08em; font: 600 8px 'IBM Plex Mono', monospace; }
+.already-have b { font-size: 11px; }
+.already-have small { grid-column: 1/-1; color: var(--text-dim); font-size: 9px; line-height: 1.5; }
+.setup-stages,
+.learning-modules { display: grid; gap: 10px; }
+.setup-stage,
+.learning-module { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.setup-stage > summary,
+.learning-module > summary {
+  min-height: 76px; padding: 15px 18px; display: grid;
+  grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+  cursor: pointer; list-style: none;
+}
+.setup-stage > summary::-webkit-details-marker,
+.learning-module > summary::-webkit-details-marker { display: none; }
+.setup-stage > summary > span,
+.learning-module > summary > span {
+  min-width: 52px; color: var(--teal); text-transform: uppercase;
+  letter-spacing: .08em; font: 600 9px 'IBM Plex Mono', monospace;
+}
+.setup-stage > summary > div,
+.learning-module > summary > div { display: grid; gap: 3px; }
+.setup-stage > summary b,
+.learning-module > summary b { font-size: 13px; }
+.setup-stage > summary small,
+.learning-module > summary small { color: var(--text-dim); font-size: 10px; }
+.setup-stage > summary i,
+.learning-module > summary i { color: var(--teal); font-size: 9px; font-style: normal; }
+.setup-stage > summary i::after,
+.learning-module > summary i::after { content: " +"; }
+.setup-stage[open] > summary,
+.learning-module[open] > summary { border-bottom: 1px solid var(--line); background: rgba(61,92,255,.055); }
+.setup-stage[open] > summary i::after,
+.learning-module[open] > summary i::after { content: " −"; }
+.setup-stage-content { padding: 0 20px 24px; }
+.setup-stage-content > .tool-section-head { margin-top: 24px; }
+.setup-stage-content > .setup-finish { margin-top: 20px; }
+.learning-module-content { padding: 20px; }
+.learning-module-content > :first-child { margin-top: 0; }
+.learning-module-content > :last-child { margin-bottom: 0; }
+.tool-section-head { margin: 46px 0 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.tool-section-head > div { display: grid; gap: 10px; }
+.tool-section-head h3 { font: 700 24px 'Space Grotesk', sans-serif; }
+.tool-section-head > p { max-width: 470px; color: var(--text-dim); font-size: 12px; line-height: 1.6; }
+.tool-level {
+  width: fit-content; padding: 4px 8px; display: inline-flex; border-radius: 99px;
+  text-transform: uppercase; letter-spacing: .08em; font: 600 8px 'IBM Plex Mono', monospace;
+}
+.tool-level--required { border: 1px solid rgba(75,205,137,.32); background: rgba(75,205,137,.08); color: #62d899; }
+.tool-level--account { border: 1px solid rgba(124,147,255,.35); background: rgba(61,92,255,.08); color: var(--teal); }
+.tool-level--conditional { border: 1px solid rgba(239,177,76,.35); background: rgba(239,177,76,.08); color: #efb14c; }
+.tool-level--optional { border: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); }
+.tool-install-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.install-card {
+  min-width: 0; min-height: 390px; padding: 22px; display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.install-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.install-number { color: var(--teal); font: 600 11px 'IBM Plex Mono', monospace; }
+.install-card h3 { margin: 24px 0 9px; font: 700 19px 'Space Grotesk', sans-serif; }
+.install-card > p { color: var(--text-dim); font-size: 11px; line-height: 1.65; }
+.install-choice { margin: 16px 0; padding: 10px; border-radius: 6px; background: var(--surface-2); color: var(--text-dim); font-size: 10px; line-height: 1.5; }
+.install-choice b { color: var(--text); }
+.install-card > a,
+.runtime-grid a,
+.optional-tools details a {
+  width: fit-content; color: var(--teal); text-decoration: underline; text-underline-offset: 3px;
+  font-size: 11px; font-weight: 700;
+}
+.install-card > code {
+  margin-top: auto; padding: 11px; display: block; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--bg); color: #a9b6ff; font: 500 10px 'IBM Plex Mono', monospace;
+}
+.install-card > small { margin-top: 10px; color: var(--text-dim); font-size: 9px; line-height: 1.5; }
+.install-sub-link { margin-top: 7px; color: var(--text-muted) !important; }
+.os-quick-guides { margin-top: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.os-quick-guides details { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.os-quick-guides summary { padding: 15px; display: grid; gap: 4px; cursor: pointer; }
+.os-quick-guides summary b { font-size: 11px; }
+.os-quick-guides summary span { color: var(--text-dim); font-size: 9px; }
+.os-quick-guides ol { padding: 0 18px 17px 33px; color: var(--text-dim); font-size: 10px; line-height: 1.6; }
+.os-quick-guides li + li { margin-top: 6px; }
+.os-quick-guides code { color: var(--teal); font: 500 9px 'IBM Plex Mono', monospace; }
+.runtime-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.runtime-grid article {
+  padding: 22px; display: grid; gap: 15px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--surface);
+}
+.runtime-grid article > div span { color: var(--teal); text-transform: uppercase; letter-spacing: .08em; font: 600 8px 'IBM Plex Mono', monospace; }
+.runtime-grid h3 { margin-top: 5px; font: 700 18px 'Space Grotesk', sans-serif; }
+.runtime-grid p { color: var(--text-dim); font-size: 11px; line-height: 1.6; }
+.runtime-grid pre,
+.setup-finish pre { padding: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
+.runtime-grid pre code,
+.setup-finish pre code { color: #a9b6ff; font: 500 10px/1.75 'IBM Plex Mono', monospace; }
+.optional-tools { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.optional-tools details { border-bottom: 1px solid var(--line); }
+.optional-tools details:last-child { border-bottom: 0; }
+.optional-tools summary {
+  padding: 17px 20px; display: grid; grid-template-columns: 105px 170px 1fr;
+  gap: 18px; align-items: center; cursor: pointer;
+}
+.optional-tools summary span { color: var(--teal); text-transform: uppercase; letter-spacing: .08em; font: 600 8px 'IBM Plex Mono', monospace; }
+.optional-tools summary b { font-size: 12px; }
+.optional-tools summary small { color: var(--text-dim); font-size: 10px; }
+.optional-tools details > div { padding: 0 20px 18px 313px; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.optional-tools details p { width: 100%; color: var(--text-dim); font-size: 11px; line-height: 1.6; }
+.setup-finish {
+  margin-top: 28px; padding: 26px; display: grid; grid-template-columns: 1.1fr .9fr auto;
+  gap: 24px; align-items: center; border: 1px solid rgba(124,147,255,.35);
+  border-radius: 12px; background: rgba(61,92,255,.06);
+}
+.roadmap-module { margin-top: 22px; }
+.roadmap-module .feature-roadmap { margin-top: 0; }
+.setup-finish > div > span { color: var(--teal); text-transform: uppercase; letter-spacing: .08em; font: 600 8px 'IBM Plex Mono', monospace; }
+.setup-finish h3 { margin: 7px 0; font: 700 19px 'Space Grotesk', sans-serif; }
+.setup-finish p { color: var(--text-dim); font-size: 10px; line-height: 1.55; }
+
 /* Guided website navigation */
 .timeline-nav {
-  width: min(920px, calc(100% - 32px)); max-width: none; overflow: hidden;
+  width: min(1000px, calc(100% - 32px)); max-width: none; overflow: hidden;
   border-radius: 16px; background: rgba(8,8,12,.92); backdrop-filter: blur(20px);
   box-shadow: 0 18px 55px rgba(0,0,0,.45);
 }
@@ -56,11 +190,11 @@ button:disabled { cursor: not-allowed; opacity: .38; transform: none !important;
 .guide-nav-copy small { color: var(--text-dim); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .guide-nav-progress { height: 4px; overflow: hidden; border-radius: 99px; background: var(--line); }
 .guide-nav-progress span {
-  display: block; width: 25%; height: 100%; border-radius: inherit;
+  display: block; width: 20%; height: 100%; border-radius: inherit;
   background: linear-gradient(90deg, var(--gold), var(--teal)); transition: width .35s ease;
 }
 .timeline-track { min-height: 60px; padding: 5px 8px; display: flex; align-items: center; gap: 6px; overflow: visible; }
-.nav-links-wrap { min-width: 0; flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.nav-links-wrap { min-width: 0; flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
 .marker {
   min-width: 0; padding: 9px 10px; display: flex; flex-direction: row; gap: 7px;
   border: 0; background: transparent; color: var(--text-dim); cursor: pointer;
@@ -281,6 +415,84 @@ button:disabled { cursor: not-allowed; opacity: .38; transform: none !important;
 .final-reminder p { color: var(--text-muted); font-size: 12px; }
 .final-reminder a { font-size: 12px; font-weight: 700; }
 
+/* Planner workspace, coaching, and beginner education */
+.planner-workspace {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.planner-workspace-copy { min-width: 210px; display: grid; gap: 3px; }
+.planner-workspace-copy > span:last-child { color: var(--text-dim); font-size: 10px; }
+.sync-indicator { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.sync-indicator i { width: 7px; height: 7px; border-radius: 50%; background: #45b97c; box-shadow: 0 0 0 4px rgba(69,185,124,.1); }
+.planner-workspace-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
+.saved-project-label { color: var(--text-dim); font-size: 10px; }
+.planner-workspace select {
+  min-height: 34px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 11px 'Space Grotesk', sans-serif;
+}
+.planner-workspace .btn-secondary,
+.planner-workspace .btn-sm-primary { min-height: 34px; padding: 0 11px; font-size: 10px; }
+.planner-field-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.field-help-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  cursor: pointer;
+  font: 600 9px 'IBM Plex Mono', monospace;
+}
+.field-help-toggle[aria-expanded="true"] { text-decoration: underline; }
+.field-coaching {
+  margin-top: 8px;
+  padding: 10px;
+  border-left: 2px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  background: rgba(61,92,255,.065);
+}
+.field-coaching p { color: var(--text-dim); font-size: 11px; line-height: 1.55; }
+.suggestion-chips { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.suggestion-chip {
+  padding: 6px 8px;
+  border: 1px solid rgba(124,147,255,.3);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.suggestion-chip:hover { border-color: var(--teal); color: var(--text); }
+.beginner-start { margin-bottom: 28px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.beginner-start-intro { padding: 28px; border-bottom: 1px solid var(--line); }
+.beginner-start-intro h3,
+.feature-roadmap h3 { margin: 6px 0 10px; font: 700 24px 'Space Grotesk', sans-serif; }
+.beginner-start-intro p { max-width: 780px; color: var(--text-dim); font-size: 13px; line-height: 1.7; }
+.setup-grid { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--line); }
+.setup-grid article { min-height: 190px; padding: 22px; border-right: 1px solid var(--line); }
+.setup-grid article:last-child { border-right: 0; }
+.setup-grid article > span { color: var(--teal); text-transform: uppercase; letter-spacing: .09em; font: 600 9px 'IBM Plex Mono', monospace; }
+.setup-grid h4 { margin: 20px 0 9px; font: 700 14px 'Space Grotesk', sans-serif; }
+.setup-grid p,
+.learning-accordions p { color: var(--text-dim); font-size: 11px; line-height: 1.65; }
+.learning-accordions details { border-bottom: 1px solid var(--line); }
+.learning-accordions details:last-child { border-bottom: 0; }
+.learning-accordions summary { padding: 17px 22px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.learning-accordions p { max-width: 860px; padding: 0 22px 18px; }
+.feature-roadmap { margin-top: 24px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.feature-roadmap ul { margin-top: 22px; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; list-style: none; background: var(--line); }
+.feature-roadmap li { min-height: 125px; padding: 18px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.feature-roadmap li b { font-size: 12px; }
+.feature-roadmap li span { color: var(--text-dim); font-size: 11px; line-height: 1.55; }
+
 /* Search */
 .cmd-modal-overlay { position: fixed; inset: 0; z-index: 9999; padding: 10vh 16px 0; display: flex; justify-content: center; align-items: flex-start; background: rgba(0,0,0,.65); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .cmd-modal-overlay.active { opacity: 1; pointer-events: auto; }
@@ -311,15 +523,29 @@ button:disabled { cursor: not-allowed; opacity: .38; transform: none !important;
 [data-theme="light"] .prompt-formula,
 [data-theme="light"] .context-routing,
 [data-theme="light"] .prompt-comparison { background: #fff; }
+[data-theme="light"] .beginner-start,
+[data-theme="light"] .feature-roadmap { background: #fff; }
 [data-theme="light"] .planner-field input,
 [data-theme="light"] .planner-field textarea,
 [data-theme="light"] .planner-field select { background: #fff; border-color: #cbd5e1; }
 
 @media (max-width: 1024px) {
   .header-path { display: none; }
+  .setup-callout { grid-template-columns: repeat(3,1fr); }
+  .setup-callout strong { grid-column: 1/-1; }
+  .tool-install-grid { grid-template-columns: repeat(2,1fr); }
+  .os-quick-guides { grid-template-columns: 1fr; }
+  .setup-finish { grid-template-columns: 1fr 1fr; }
+  .setup-finish > a { grid-column: 1/-1; }
   .tool-choice-grid { grid-template-columns: repeat(2,1fr); }
   .build-loop { grid-template-columns: repeat(2,1fr); }
   .launch-gates { grid-template-columns: repeat(2,1fr); }
+  .setup-grid { grid-template-columns: repeat(2,1fr); }
+  .setup-grid article:nth-child(2) { border-right: 0; }
+  .setup-grid article:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .feature-roadmap ul { grid-template-columns: repeat(2,1fr); }
+  .planner-workspace { align-items: flex-start; flex-direction: column; }
+  .planner-workspace-actions { justify-content: flex-start; }
   .prompt-formula { grid-template-columns: 1fr; }
   .prompt-formula-intro { border-right: 0; border-bottom: 1px solid var(--line); }
 }
@@ -333,6 +559,26 @@ button:disabled { cursor: not-allowed; opacity: .38; transform: none !important;
   .hero-features { grid-template-columns: minmax(0,1fr); }
   .focused-section-head,
   .prompt-comparison-head { align-items: flex-start; flex-direction: column; }
+  .setup-callout,
+  .already-have,
+  .tool-install-grid,
+  .runtime-grid,
+  .setup-finish { grid-template-columns: 1fr; }
+  .setup-callout strong,
+  .setup-finish > a { grid-column: auto; }
+  .tool-section-head { margin-top: 38px; align-items: flex-start; flex-direction: column; gap: 9px; }
+  .tool-section-head h3 { font-size: 20px; }
+  .setup-stage > summary,
+  .learning-module > summary { grid-template-columns: auto 1fr; gap: 10px; }
+  .setup-stage > summary > span,
+  .learning-module > summary > span { min-width: 42px; }
+  .setup-stage > summary > i,
+  .learning-module > summary > i { display: none; }
+  .setup-stage-content,
+  .learning-module-content { padding: 14px; }
+  .install-card { min-height: 340px; }
+  .optional-tools summary { grid-template-columns: 1fr; gap: 5px; }
+  .optional-tools details > div { padding: 0 18px 18px; }
   .section-outcome { width: 100%; }
   .guided-builder-head { padding: 22px 18px; align-items: flex-start; }
   .guided-builder-head h3 { font-size: 20px; }
@@ -351,6 +597,14 @@ button:disabled { cursor: not-allowed; opacity: .38; transform: none !important;
   .prompt-comparison-grid,
   .folder-explorer-layout,
   .launch-gates { grid-template-columns: 1fr; }
+  .setup-grid,
+  .feature-roadmap ul { grid-template-columns: 1fr; }
+  .setup-grid article { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .setup-grid article:last-child { border-bottom: 0; }
+  .planner-workspace-actions,
+  .planner-workspace-actions select,
+  .planner-workspace-actions button { width: 100%; }
+  .saved-project-label { width: 100%; }
   .planner-field--wide { grid-column: auto; }
   .context-routing-intro { border-right: 0; border-bottom: 1px solid var(--line); }
   .context-routing-list > div { grid-template-columns: 112px 1fr; }
