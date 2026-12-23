@@ -1,0 +1,5 @@
+# Temporary browser profiles (can contain login cookies)
+.tmp-*/
+
+# Environment variables
+.env
